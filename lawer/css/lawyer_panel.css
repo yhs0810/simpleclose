@@ -1,0 +1,245 @@
+/* Lawyer Panel Specific Styles */
+.lawyer-main {
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 2rem 0;
+}
+
+.lawyer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.lawyer-header {
+    background: #1f2937;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.lawyer-header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+}
+
+.lawyer-header p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.lawyer-content {
+    padding: 2rem;
+}
+
+/* Lawyer Info Card */
+.lawyer-info-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 24px;
+    border-radius: 16px;
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.lawyer-info-card h3 {
+    margin: 0 0 20px 0;
+    color: #1f2937;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.info-label {
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    color: #1f2937;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-active {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-suspended {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Tabs */
+.tabs {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tab {
+    padding: 12px 20px;
+    background: #f3f4f6;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    text-decoration: none;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s;
+}
+
+.tab.active {
+    background: #1f2937;
+    color: white;
+    border-color: #1f2937;
+}
+
+.tab:hover {
+    background: #e5e7eb;
+}
+
+.tab.active:hover {
+    background: #1f2937;
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #e5e7eb;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-view {
+    background: #f3f4f6;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.btn-view:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.btn-messages {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-color: #6366f1;
+}
+
+.btn-messages:hover {
+    background: #c7d2fe;
+    color: #312e81;
+}
+
+.btn-posts {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #3b82f6;
+}
+
+.btn-posts:hover {
+    background: #bfdbfe;
+    color: #1e3a8a;
+}
+
+/* Success/Error Messages */
+.success {
+    color: green;
+    padding: 10px;
+    background: #d4edda;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+.error {
+    color: red;
+    padding: 10px;
+    background: #f8d7da;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+

@@ -1,0 +1,17 @@
+# Security: Prevent PHP execution in message media directory
+# This protects against malicious file uploads
+
+<FilesMatch "\.(php|php3|php4|php5|phtml)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Allow images and videos
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|mp4|webm|mov|avi)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+

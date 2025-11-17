@@ -1,0 +1,4 @@
+# Ignore all uploaded profile images
+*
+!.gitignore
+

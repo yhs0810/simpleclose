@@ -1,0 +1,112 @@
+/* ============================================
+   ListLeap - Step 3 Specific Styles
+   ============================================ */
+
+/* Price Input */
+.price-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.currency-symbol {
+    position: absolute;
+    left: 16px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.price-input {
+    width: 100%;
+    padding: 16px 16px 16px 50px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: var(--white);
+    transition: all 0.2s ease;
+}
+
+.price-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(30, 90, 255, 0.1);
+}
+
+/* Form input with currency symbol */
+.form-group .price-input-wrapper .currency-symbol {
+    font-size: 16px;
+    left: 12px;
+}
+
+.form-group .price-input-wrapper .form-input {
+    padding-left: 35px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* File Upload Box */
+.file-upload-box {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 32px 24px;
+    text-align: center;
+    background: var(--bg-light);
+    transition: all 0.2s ease;
+}
+
+.file-upload-box:hover {
+    border-color: var(--text-primary);
+    background: white;
+}
+
+.upload-icon-sm {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    color: var(--text-secondary);
+}
+
+.file-upload-box p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.btn-upload-file {
+    padding: 10px 20px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-upload-file:hover {
+    background: var(--text-primary);
+    color: white;
+    border-color: var(--text-primary);
+}
+
+.file-name {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--success-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .price-input {
+        font-size: 24px;
+    }
+}
+

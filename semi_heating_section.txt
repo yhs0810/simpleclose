@@ -1,0 +1,925 @@
+                    <!-- Heating (for Semi-Detached/Duplex) -->
+                    <div class="form-section" id="semi-detached-heating-section">
+                        <label class="form-label">Heating *</label>
+                        <p class="form-help" style="margin-bottom: 8px; font-size: 13px; color: #6b7280;">
+                            Type of heating system (especially important in Alberta/BC)
+                        </p>
+                        <div id="semi-detached-heating-primary-card" style="border: 1px solid #e2e8f0; border-radius: 20px; background: #ffffff; padding: 20px; margin-bottom: 12px;">
+                            <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;">
+                                <span style="font-size: 16px; font-weight: 600; color: #111827;">Primary Heating *</span>
+                                <span style="font-size: 13px; color: #4b5563;">
+                                    Primary (Single) + Supplemental (Multiple) — Required fields will appear automatically based on your selection.
+                                </span>
+                            </div>
+                            <?php
+                            $semi_heating = $draft_data['heating'] ?? [];
+                            if (is_string($semi_heating)) {
+                                $semi_heating = json_decode($semi_heating, true) ?: [];
+                            }
+                            if (!is_array($semi_heating)) {
+                                $semi_heating = [];
+                            }
+                            
+                            // Separate primary and supplemental heating
+                            // Primary is the first selected item (single-select)
+                            // Supplemental are the remaining items (multi-select)
+                            $semi_primary_heating = !empty($semi_heating) ? [$semi_heating[0]] : [];
+                            $semi_supplemental_heating = count($semi_heating) > 1 ? array_slice($semi_heating, 1) : [];
+                            
+                            $semi_heating_years = $draft_data['heating_years'] ?? [];
+                            if (is_string($semi_heating_years)) {
+                                $semi_heating_years = json_decode($semi_heating_years, true) ?: [];
+                            }
+                            ?>
+                            <div id="semi-detached-heating-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="forced_air_gas" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="forced_air_gas" style="display: none;" <?= in_array('forced_air_gas', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Forced Air (Gas)</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="forced_air_electric" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="forced_air_electric" style="display: none;" <?= in_array('forced_air_electric', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Forced Air (Electric)</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="heat_pump_heating" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="heat_pump_heating" style="display: none;" <?= in_array('heat_pump_heating', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Heat Pump (Heating)</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="electric_baseboard" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="electric_baseboard" style="display: none;" <?= in_array('electric_baseboard', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Electric Baseboard</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="hydronic_baseboard_boiler" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="hydronic_baseboard_boiler" style="display: none;" <?= in_array('hydronic_baseboard_boiler', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Hydronic Baseboard (Boiler)</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="in_floor_heating" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="in_floor_heating" style="display: none;" <?= in_array('in_floor_heating', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>In-floor Heating</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="propane_oil_furnace" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="propane_oil_furnace" style="display: none;" <?= in_array('propane_oil_furnace', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Propane/Oil Furnace</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="wood_pellet_stove" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="wood_pellet_stove" style="display: none;" <?= in_array('wood_pellet_stove', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Wood/Pellet Stove</span>
+                                    </label>
+                                </div>
+                                <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                    <label class="heating-button" data-heating="other" style="
+                                        display: inline-flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        padding: 10px 16px;
+                                        background: #f3f4f6;
+                                        border: 1px solid #d1d5db;
+                                        border-radius: 8px;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: #374151;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                        text-align: center;
+                                    ">
+                                        <input type="checkbox" name="heating[]" value="other" style="display: none;" <?= in_array('other', $semi_primary_heating) ? 'checked' : '' ?>>
+                                        <span>Other</span>
+                                    </label>
+                            </div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <label for="semi-detached-heating-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                    <input 
+                                        type="text" 
+                                        id="semi-detached-heating-install-year"
+                                        name="semi_detached_heating_install_year"
+                                        placeholder="YYYY"
+                                        maxlength="10"
+                                        style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;"
+                                        value="<?= htmlspecialchars($draft_data['semi_detached_heating_install_year'] ?? '') ?>"
+                                    >
+                                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                        <input 
+                                            type="checkbox" 
+                                            id="semi-detached-heating-install-year-unknown" 
+                                            name="semi_detached_heating_install_year_unknown" 
+                                            style="width: 16px; height: 16px; accent-color: #2563eb;"
+                                            <?= !empty($draft_data['semi_detached_heating_install_year_unknown']) ? 'checked' : '' ?>
+                                        >
+                                        Unknown
+                                    </label>
+                                </div>
+                                <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                            </div>
+                            <?php 
+                            $semi_forced_air_type = $draft_data['semi_detached_forced_air_gas_type'] ?? ''; 
+                            $semi_heat_pump_configuration = $draft_data['semi_detached_heat_pump_configuration'] ?? '';
+                            $semi_heat_pump_aux_heat = $draft_data['semi_detached_heat_pump_aux_heat'] ?? '';
+                            $semi_hydronic_fuel_power = $draft_data['semi_detached_hydronic_fuel_power'] ?? '';
+                            $semi_propane_oil_furnace_fuel = $draft_data['semi_detached_propane_oil_furnace_fuel'] ?? '';
+                            $semi_propane_oil_tank_ownership = $draft_data['semi_detached_propane_oil_tank_ownership'] ?? '';
+                            $semi_in_floor_type = $draft_data['semi_detached_in_floor_type'] ?? '';
+                            $semi_wood_pellet_wett_status = $draft_data['semi_detached_wood_pellet_wett_status'] ?? '';
+                            ?>
+                            <div id="semi-detached-forced-air-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 2px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Forced Air (Gas) · Required</span>
+                                    <span style="font-size: 13px; color: #6b7280;">Gas-specific details appear when Forced Air (Gas) is selected.</span>
+                                </div>
+                                <div style="margin-top: 12px;">
+                                    <label for="semi-detached-forced-air-gas-type" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                        Gas Type <span style="color: #000000;">*</span>
+                                    </label>
+                                    <select id="semi-detached-forced-air-gas-type" name="semi_detached_forced_air_gas_type" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;">
+                                        <option value="">Select</option>
+                                        <option value="natural_gas" <?= $semi_forced_air_type === 'natural_gas' ? 'selected' : '' ?>>Natural Gas</option>
+                                        <option value="propane" <?= $semi_forced_air_type === 'propane' ? 'selected' : '' ?>>Propane</option>
+                                        <option value="unknown" <?= $semi_forced_air_type === 'unknown' ? 'selected' : '' ?>>Unknown</option>
+                                        <option value="other" <?= $semi_forced_air_type === 'other' ? 'selected' : '' ?>>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="semi-detached-heat-pump-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Heat Pump (Heating) · Required</span>
+                                    <span style="font-size: 13px; color: #6b7280;">Configuration and backup heat details for heat pump systems.</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                    <div>
+                                        <label for="semi-detached-heat-pump-configuration" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Configuration <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-heat-pump-configuration" 
+                                            name="semi_detached_heat_pump_configuration" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="ducted" <?= $semi_heat_pump_configuration === 'ducted' ? 'selected' : '' ?>>Ducted</option>
+                                            <option value="ductless" <?= $semi_heat_pump_configuration === 'ductless' ? 'selected' : '' ?>>Ductless</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="semi-detached-heat-pump-aux-heat" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Aux/Backup Heat <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-heat-pump-aux-heat" 
+                                            name="semi_detached_heat_pump_aux_heat" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="none" <?= $semi_heat_pump_aux_heat === 'none' ? 'selected' : '' ?>>None</option>
+                                            <option value="electric_resistance" <?= $semi_heat_pump_aux_heat === 'electric_resistance' ? 'selected' : '' ?>>Electric Resistance</option>
+                                            <option value="gas_furnace" <?= $semi_heat_pump_aux_heat === 'gas_furnace' ? 'selected' : '' ?>>Gas Furnace</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="semi-detached-hydronic-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Hydronic Baseboard (Boiler) · Required</span>
+                                    <span style="font-size: 13px; color: #6b7280;">Select the fuel or power source for the hydronic boiler system.</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                    <div>
+                                        <label for="semi-detached-hydronic-fuel-power" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Fuel/Power <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-hydronic-fuel-power" 
+                                            name="semi_detached_hydronic_fuel_power" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="gas" <?= $semi_hydronic_fuel_power === 'gas' ? 'selected' : '' ?>>Gas</option>
+                                            <option value="propane" <?= $semi_hydronic_fuel_power === 'propane' ? 'selected' : '' ?>>Propane</option>
+                                            <option value="oil" <?= $semi_hydronic_fuel_power === 'oil' ? 'selected' : '' ?>>Oil</option>
+                                            <option value="electric" <?= $semi_hydronic_fuel_power === 'electric' ? 'selected' : '' ?>>Electric</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="semi-detached-forced-air-electric-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Forced Air (Electric)</span>
+                                    <span style="font-size: 12px; color: #6b7280;">Electric-powered forced air system — no additional required details.</span>
+                                </div>
+                            </div>
+                            <div id="semi-detached-electric-baseboard-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Electric Baseboard</span>
+                                    <span style="font-size: 12px; color: #6b7280;">Electric baseboard heating — no additional required details.</span>
+                                </div>
+                            </div>
+                            <div id="semi-detached-in-floor-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">In-floor Heating · Required</span>
+                                    <span style="font-size: 13px; color: #6b7280;">Specify whether the in-floor system is electric or hydronic.</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                    <div>
+                                        <label for="semi-detached-in-floor-type" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            In-floor Type <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-in-floor-type" 
+                                            name="semi_detached_in_floor_type" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="electric" <?= $semi_in_floor_type === 'electric' ? 'selected' : '' ?>>Electric</option>
+                                            <option value="hydronic" <?= $semi_in_floor_type === 'hydronic' ? 'selected' : '' ?>>Hydronic</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="semi-detached-propane-oil-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Propane/Oil Furnace · Required</span>
+                                    <span style="font-size: 13px; color: #6b7280;">Fuel type and tank ownership details for the propane/oil furnace.</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                    <div>
+                                        <label for="semi-detached-propane-oil-furnace-fuel" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Fuel <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-propane-oil-furnace-fuel" 
+                                            name="semi_detached_propane_oil_furnace_fuel" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="propane" <?= $semi_propane_oil_furnace_fuel === 'propane' ? 'selected' : '' ?>>Propane</option>
+                                            <option value="oil" <?= $semi_propane_oil_furnace_fuel === 'oil' ? 'selected' : '' ?>>Oil</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="semi-detached-propane-oil-tank-ownership" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Tank Ownership <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-propane-oil-tank-ownership" 
+                                            name="semi_detached_propane_oil_tank_ownership" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="owned" <?= $semi_propane_oil_tank_ownership === 'owned' ? 'selected' : '' ?>>Owned</option>
+                                            <option value="rented" <?= $semi_propane_oil_tank_ownership === 'rented' ? 'selected' : '' ?>>Rented</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="semi-detached-wood-pellet-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                    <span style="font-size: 15px; font-weight: 600; color: #111827;">Wood/Pellet Stove · Required</span>
+                                    <span style="font-size: 13px; color: #6b7280;">Chimney / WETT inspection status for the wood or pellet stove.</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                    <div>
+                                        <label for="semi-detached-wood-pellet-wett-status" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Chimney/WETT Inspection Status <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select 
+                                            id="semi-detached-wood-pellet-wett-status" 
+                                            name="semi_detached_wood_pellet_wett_status" 
+                                            style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                        >
+                                            <option value="">Select</option>
+                                            <option value="yes" <?= $semi_wood_pellet_wett_status === 'yes' ? 'selected' : '' ?>>Yes</option>
+                                            <option value="no" <?= $semi_wood_pellet_wett_status === 'no' ? 'selected' : '' ?>>No</option>
+                                            <option value="unknown" <?= $semi_wood_pellet_wett_status === 'unknown' ? 'selected' : '' ?>>Unknown</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="semi-detached-supplemental-heating-card" style="margin-top: 24px; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 20px;">
+                                <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                    <span style="font-size: 16px; font-weight: 600; color: #111827;">Supplemental Heating (Optional, multi-select)</span>
+                                    <span style="font-size: 13px; color: #6b7280;">
+                                        Select any additional heating systems used in the home, in addition to the primary system selected above.
+                                    </span>
+                                </div>
+                                <div id="semi-detached-supplemental-heating-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="forced_air_gas" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="forced_air_gas" style="display: none;" <?= in_array('forced_air_gas', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Forced Air (Gas)</span>
+                                                </label>
+                                    </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="forced_air_electric" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="forced_air_electric" style="display: none;" <?= in_array('forced_air_electric', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Forced Air (Electric)</span>
+                                                </label>
+                                    </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="heat_pump_heating" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="heat_pump_heating" style="display: none;" <?= in_array('heat_pump_heating', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Heat Pump (Heating)</span>
+                                        </label>
+                                    </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="electric_baseboard" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="electric_baseboard" style="display: none;" <?= in_array('electric_baseboard', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Electric Baseboard</span>
+                                            </label>
+                                    </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="hydronic_baseboard_boiler" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="hydronic_baseboard_boiler" style="display: none;" <?= in_array('hydronic_baseboard_boiler', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Hydronic Baseboard (Boiler)</span>
+                                                </label>
+                                            </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="in_floor_heating" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="in_floor_heating" style="display: none;" <?= in_array('in_floor_heating', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>In-floor Heating</span>
+                                        </label>
+                                        </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="propane_oil_furnace" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="propane_oil_furnace" style="display: none;" <?= in_array('propane_oil_furnace', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Propane/Oil Furnace</span>
+                                        </label>
+                                    </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="wood_pellet_stove" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="wood_pellet_stove" style="display: none;" <?= in_array('wood_pellet_stove', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Wood/Pellet Stove</span>
+                                        </label>
+                                    </div>
+                                    <div class="heating-option-wrapper" style="display: flex; flex-direction: column; gap: 6px;">
+                                        <label class="heating-button" data-heating="other" style="
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            padding: 10px 16px;
+                                            background: #f3f4f6;
+                                            border: 1px solid #d1d5db;
+                                            border-radius: 8px;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            color: #374151;
+                                            cursor: pointer;
+                                            transition: all 0.2s ease;
+                                            text-align: center;
+                                        ">
+                                            <input type="checkbox" name="heating[]" value="other" style="display: none;" <?= in_array('other', $semi_supplemental_heating) ? 'checked' : '' ?>>
+                                            <span>Other</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <?php 
+                                // Supplemental heating detail values
+                                $semi_supplemental_forced_air_type = $draft_data['semi_detached_supplemental_forced_air_gas_type'] ?? ''; 
+                                $semi_supplemental_heat_pump_configuration = $draft_data['semi_detached_supplemental_heat_pump_configuration'] ?? '';
+                                $semi_supplemental_heat_pump_aux_heat = $draft_data['semi_detached_supplemental_heat_pump_aux_heat'] ?? '';
+                                $semi_supplemental_hydronic_fuel_power = $draft_data['semi_detached_supplemental_hydronic_fuel_power'] ?? '';
+                                $semi_supplemental_propane_oil_furnace_fuel = $draft_data['semi_detached_supplemental_propane_oil_furnace_fuel'] ?? '';
+                                $semi_supplemental_propane_oil_tank_ownership = $draft_data['semi_detached_supplemental_propane_oil_tank_ownership'] ?? '';
+                                $semi_supplemental_in_floor_type = $draft_data['semi_detached_supplemental_in_floor_type'] ?? '';
+                                $semi_supplemental_wood_pellet_wett_status = $draft_data['semi_detached_supplemental_wood_pellet_wett_status'] ?? '';
+                                // Supplemental heating install year values
+                                $semi_supplemental_forced_air_install_year = $draft_data['semi_detached_supplemental_forced_air_install_year'] ?? '';
+                                $semi_supplemental_forced_air_install_year_unknown = !empty($draft_data['semi_detached_supplemental_forced_air_install_year_unknown']);
+                                $semi_supplemental_heat_pump_install_year = $draft_data['semi_detached_supplemental_heat_pump_install_year'] ?? '';
+                                $semi_supplemental_heat_pump_install_year_unknown = !empty($draft_data['semi_detached_supplemental_heat_pump_install_year_unknown']);
+                                $semi_supplemental_hydronic_install_year = $draft_data['semi_detached_supplemental_hydronic_install_year'] ?? '';
+                                $semi_supplemental_hydronic_install_year_unknown = !empty($draft_data['semi_detached_supplemental_hydronic_install_year_unknown']);
+                                $semi_supplemental_forced_air_electric_install_year = $draft_data['semi_detached_supplemental_forced_air_electric_install_year'] ?? '';
+                                $semi_supplemental_forced_air_electric_install_year_unknown = !empty($draft_data['semi_detached_supplemental_forced_air_electric_install_year_unknown']);
+                                $semi_supplemental_electric_baseboard_install_year = $draft_data['semi_detached_supplemental_electric_baseboard_install_year'] ?? '';
+                                $semi_supplemental_electric_baseboard_install_year_unknown = !empty($draft_data['semi_detached_supplemental_electric_baseboard_install_year_unknown']);
+                                $semi_supplemental_in_floor_install_year = $draft_data['semi_detached_supplemental_in_floor_install_year'] ?? '';
+                                $semi_supplemental_in_floor_install_year_unknown = !empty($draft_data['semi_detached_supplemental_in_floor_install_year_unknown']);
+                                $semi_supplemental_propane_oil_install_year = $draft_data['semi_detached_supplemental_propane_oil_install_year'] ?? '';
+                                $semi_supplemental_propane_oil_install_year_unknown = !empty($draft_data['semi_detached_supplemental_propane_oil_install_year_unknown']);
+                                $semi_supplemental_wood_pellet_install_year = $draft_data['semi_detached_supplemental_wood_pellet_install_year'] ?? '';
+                                $semi_supplemental_wood_pellet_install_year_unknown = !empty($draft_data['semi_detached_supplemental_wood_pellet_install_year_unknown']);
+                                ?>
+                                <!-- Supplemental Heating Detail Cards -->
+                                <div id="semi-detached-supplemental-forced-air-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Forced Air (Gas) · Required</span>
+                                        <span style="font-size: 13px; color: #6b7280;">Gas-specific details appear when Forced Air (Gas) is selected.</span>
+                                    </div>
+                                    <div style="margin-top: 12px;">
+                                        <label for="semi-detached-supplemental-forced-air-gas-type" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                            Gas Type <span style="color: #000000;">*</span>
+                                        </label>
+                                        <select id="semi-detached-supplemental-forced-air-gas-type" name="semi_detached_supplemental_forced_air_gas_type" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;">
+                                            <option value="">Select</option>
+                                            <option value="natural_gas" <?= $semi_supplemental_forced_air_type === 'natural_gas' ? 'selected' : '' ?>>Natural Gas</option>
+                                            <option value="propane" <?= $semi_supplemental_forced_air_type === 'propane' ? 'selected' : '' ?>>Propane</option>
+                                            <option value="unknown" <?= $semi_supplemental_forced_air_type === 'unknown' ? 'selected' : '' ?>>Unknown</option>
+                                            <option value="other" <?= $semi_supplemental_forced_air_type === 'other' ? 'selected' : '' ?>>Other</option>
+                                        </select>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-forced-air-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-forced-air-install-year" name="semi_detached_supplemental_forced_air_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_forced_air_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-forced-air-install-year-unknown" name="semi_detached_supplemental_forced_air_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_forced_air_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-heat-pump-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Heat Pump (Heating) · Required</span>
+                                        <span style="font-size: 13px; color: #6b7280;">Configuration and backup heat details for heat pump systems.</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                        <div>
+                                            <label for="semi-detached-supplemental-heat-pump-configuration" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                Configuration <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-heat-pump-configuration" 
+                                                name="semi_detached_supplemental_heat_pump_configuration" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="ducted" <?= $semi_supplemental_heat_pump_configuration === 'ducted' ? 'selected' : '' ?>>Ducted</option>
+                                                <option value="ductless" <?= $semi_supplemental_heat_pump_configuration === 'ductless' ? 'selected' : '' ?>>Ductless</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="semi-detached-supplemental-heat-pump-aux-heat" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                Aux/Backup Heat <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-heat-pump-aux-heat" 
+                                                name="semi_detached_supplemental_heat_pump_aux_heat" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="none" <?= $semi_supplemental_heat_pump_aux_heat === 'none' ? 'selected' : '' ?>>None</option>
+                                                <option value="electric_resistance" <?= $semi_supplemental_heat_pump_aux_heat === 'electric_resistance' ? 'selected' : '' ?>>Electric Resistance</option>
+                                                <option value="gas_furnace" <?= $semi_supplemental_heat_pump_aux_heat === 'gas_furnace' ? 'selected' : '' ?>>Gas Furnace</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-heat-pump-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-heat-pump-install-year" name="semi_detached_supplemental_heat_pump_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_heat_pump_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-heat-pump-install-year-unknown" name="semi_detached_supplemental_heat_pump_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_heat_pump_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-hydronic-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Hydronic Baseboard (Boiler) · Required</span>
+                                        <span style="font-size: 13px; color: #6b7280;">Select the fuel or power source for the hydronic boiler system.</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                        <div>
+                                            <label for="semi-detached-supplemental-hydronic-fuel-power" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                Fuel/Power <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-hydronic-fuel-power" 
+                                                name="semi_detached_supplemental_hydronic_fuel_power" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="gas" <?= $semi_supplemental_hydronic_fuel_power === 'gas' ? 'selected' : '' ?>>Gas</option>
+                                                <option value="propane" <?= $semi_supplemental_hydronic_fuel_power === 'propane' ? 'selected' : '' ?>>Propane</option>
+                                                <option value="oil" <?= $semi_supplemental_hydronic_fuel_power === 'oil' ? 'selected' : '' ?>>Oil</option>
+                                                <option value="electric" <?= $semi_supplemental_hydronic_fuel_power === 'electric' ? 'selected' : '' ?>>Electric</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-hydronic-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-hydronic-install-year" name="semi_detached_supplemental_hydronic_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_hydronic_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-hydronic-install-year-unknown" name="semi_detached_supplemental_hydronic_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_hydronic_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-forced-air-electric-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Forced Air (Electric)</span>
+                                        <span style="font-size: 12px; color: #6b7280;">Electric-powered forced air system — no additional required details.</span>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-forced-air-electric-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-forced-air-electric-install-year" name="semi_detached_supplemental_forced_air_electric_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_forced_air_electric_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-forced-air-electric-install-year-unknown" name="semi_detached_supplemental_forced_air_electric_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_forced_air_electric_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-electric-baseboard-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Electric Baseboard</span>
+                                        <span style="font-size: 12px; color: #6b7280;">Electric baseboard heating — no additional required details.</span>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-electric-baseboard-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-electric-baseboard-install-year" name="semi_detached_supplemental_electric_baseboard_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_electric_baseboard_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-electric-baseboard-install-year-unknown" name="semi_detached_supplemental_electric_baseboard_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_electric_baseboard_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-in-floor-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">In-floor Heating · Required</span>
+                                        <span style="font-size: 13px; color: #6b7280;">Specify whether the in-floor system is electric or hydronic.</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                        <div>
+                                            <label for="semi-detached-supplemental-in-floor-type" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                In-floor Type <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-in-floor-type" 
+                                                name="semi_detached_supplemental_in_floor_type" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="electric" <?= $semi_supplemental_in_floor_type === 'electric' ? 'selected' : '' ?>>Electric</option>
+                                                <option value="hydronic" <?= $semi_supplemental_in_floor_type === 'hydronic' ? 'selected' : '' ?>>Hydronic</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-in-floor-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-in-floor-install-year" name="semi_detached_supplemental_in_floor_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_in_floor_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-in-floor-install-year-unknown" name="semi_detached_supplemental_in_floor_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_in_floor_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-propane-oil-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Propane/Oil Furnace · Required</span>
+                                        <span style="font-size: 13px; color: #6b7280;">Fuel type and tank ownership details for the propane/oil furnace.</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                        <div>
+                                            <label for="semi-detached-supplemental-propane-oil-furnace-fuel" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                Fuel <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-propane-oil-furnace-fuel" 
+                                                name="semi_detached_supplemental_propane_oil_furnace_fuel" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="propane" <?= $semi_supplemental_propane_oil_furnace_fuel === 'propane' ? 'selected' : '' ?>>Propane</option>
+                                                <option value="oil" <?= $semi_supplemental_propane_oil_furnace_fuel === 'oil' ? 'selected' : '' ?>>Oil</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="semi-detached-supplemental-propane-oil-tank-ownership" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                Tank Ownership <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-propane-oil-tank-ownership" 
+                                                name="semi_detached_supplemental_propane_oil_tank_ownership" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="owned" <?= $semi_supplemental_propane_oil_tank_ownership === 'owned' ? 'selected' : '' ?>>Owned</option>
+                                                <option value="rented" <?= $semi_supplemental_propane_oil_tank_ownership === 'rented' ? 'selected' : '' ?>>Rented</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-propane-oil-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-propane-oil-install-year" name="semi_detached_supplemental_propane_oil_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_propane_oil_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-propane-oil-install-year-unknown" name="semi_detached_supplemental_propane_oil_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_propane_oil_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                                </div>
+                                <div id="semi-detached-supplemental-wood-pellet-details" style="margin-top: 20px; display: none; border: 1px solid #e5e7eb; border-radius: 20px; background: #ffffff; padding: 16px; transition: all 0.2s;">
+                                    <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;">
+                                        <span style="font-size: 15px; font-weight: 600; color: #111827;">Wood/Pellet Stove · Required</span>
+                                        <span style="font-size: 13px; color: #6b7280;">Chimney / WETT inspection status for the wood or pellet stove.</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+                                        <div>
+                                            <label for="semi-detached-supplemental-wood-pellet-wett-status" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 6px;">
+                                                Chimney/WETT Inspection Status <span style="color: #000000;">*</span>
+                                            </label>
+                                            <select 
+                                                id="semi-detached-supplemental-wood-pellet-wett-status" 
+                                                name="semi_detached_supplemental_wood_pellet_wett_status" 
+                                                style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #ffffff;"
+                                            >
+                                                <option value="">Select</option>
+                                                <option value="yes" <?= $semi_supplemental_wood_pellet_wett_status === 'yes' ? 'selected' : '' ?>>Yes</option>
+                                                <option value="no" <?= $semi_supplemental_wood_pellet_wett_status === 'no' ? 'selected' : '' ?>>No</option>
+                                                <option value="unknown" <?= $semi_supplemental_wood_pellet_wett_status === 'unknown' ? 'selected' : '' ?>>Unknown</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 20px;">
+                                        <label for="semi-detached-supplemental-wood-pellet-install-year" style="font-size: 14px; font-weight: 600; color: #111827; display: block; margin-bottom: 8px;">Heating Install Year *</label>
+                                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                            <input type="text" id="semi-detached-supplemental-wood-pellet-install-year" name="semi_detached_supplemental_wood_pellet_install_year" placeholder="YYYY" maxlength="10" style="flex: 1; min-width: 130px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px;" value="<?= htmlspecialchars($semi_supplemental_wood_pellet_install_year) ?>">
+                                            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer;">
+                                                <input type="checkbox" id="semi-detached-supplemental-wood-pellet-install-year-unknown" name="semi_detached_supplemental_wood_pellet_install_year_unknown" style="width: 16px; height: 16px; accent-color: #2563eb;" <?= $semi_supplemental_wood_pellet_install_year_unknown ? 'checked' : '' ?>>
+                                                Unknown
+                                            </label>
+                                        </div>
+                                        <p style="margin: 6px 0 0; font-size: 12px; color: #6b7280;">Approximate year is okay. Unknown is allowed.</p>
+                                    </div>
+                            </div>
+                            <div id="semi-detached-heating-requirements-note" style="
+                                margin-top: 12px;
+                                padding: 8px 12px;
+                                border-radius: 8px;
+                                background: #fef2f2;
+                                border: 1px solid #fecaca;
+                                color: #b91c1c;
+                                font-size: 12px;
+                                line-height: 1.5;
+                            ">
+                                <div>• Gas Type is required.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cooling (for Semi-Detached/Duplex) -->
+                    <div class="form-section" id="semi-detached-cooling-section">
+                        <label class="form-label">Cooling <span style="color: #000000;">*</span></label>
+                        <p class="form-help" style="margin-bottom: 8px; font-size: 13px; color: #6b7280;">
+                            Type of cooling/air conditioning system
+                        </p>
+                        <div id="semi-detached-cooling-container" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px;">
+                            <label class="cooling-button" data-cooling="central_ac" style="
+                                display: inline-flex;
+                                align-items: center;

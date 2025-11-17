@@ -1,0 +1,1009 @@
+/* ============================================
+   ListLeap - Listing Steps Common Styles (Airbnb Style)
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* LISTLEAP 브랜드 색상 */
+    --primary-color: #1e5aff;
+    --primary-hover: #1644cc;
+    --primary-light: #eef2ff;
+    --text-primary: #222222;
+    --text-secondary: #717171;
+    --border-color: #DDDDDD;
+    --bg-light: #F7F7F7;
+    --white: #FFFFFF;
+    --success-color: #00A699;
+    --error-color: #C13515;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background-color: var(--white);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 83px;
+    box-sizing: border-box;
+}
+
+.logo img {
+    width: 202px;
+    height: 59px;
+    cursor: pointer;
+    object-fit: contain;
+    margin-top: 6px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.questions-btn {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 24px;
+    transition: background 0.2s ease;
+}
+
+.questions-btn:hover {
+    background: var(--bg-light);
+}
+
+.save-exit-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    background: var(--white);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.save-exit-btn:hover {
+    background: var(--bg-light);
+}
+
+/* Progress Bar */
+.progress-bar {
+    height: 4px;
+    background: var(--bg-light);
+    position: relative;
+    width: 100%;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #1e5aff;
+    transition: width 0.4s ease;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 40px 24px;
+    background: var(--white);
+}
+
+.content-wrapper {
+    max-width: 630px;
+    width: 100%;
+}
+
+/* Step Info */
+.step-info {
+    margin-bottom: 48px;
+}
+
+.step-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.step-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.step-description {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 32px;
+}
+
+.form-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.form-help {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* Input Fields */
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    color: var(--text-primary);
+    background: var(--white);
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+/* Form input with currency symbol - override default padding */
+.price-input-wrapper .form-input {
+    padding-left: 35px;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px rgba(34, 34, 34, 0.1);
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Radio Cards */
+.radio-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.radio-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.radio-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.radio-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    transition: all 0.2s ease;
+    min-height: 120px;
+}
+
+.radio-card input[type="radio"]:checked + .radio-card-content {
+    border-color: var(--text-primary);
+    background: var(--bg-light);
+}
+
+.radio-card:hover .radio-card-content {
+    border-color: var(--text-primary);
+}
+
+.card-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.radio-card-content span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+/* Counter Control */
+.counter-control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.counter-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-btn:hover {
+    border-color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+.counter-btn:active {
+    transform: scale(0.95);
+}
+
+.counter-input {
+    width: 60px;
+    text-align: center;
+    padding: 8px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: transparent;
+}
+
+/* Footer Navigation */
+.footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    border-top: 1px solid var(--border-color);
+    background: var(--white);
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:disabled {
+    background: var(--border-color);
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.6;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-light);
+}
+
+/* Checkboxes */
+.checkbox-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.checkbox-label:hover {
+    background: var(--bg-light);
+    border-color: var(--text-primary);
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    accent-color: var(--primary-color);
+}
+
+/* Image Upload Area */
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 48px 24px;
+    text-align: center;
+    background: var(--bg-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+    border-color: var(--text-primary);
+    background: var(--white);
+}
+
+.upload-area.drag-over {
+    border-color: var(--primary-color);
+    background: rgba(30, 90, 255, 0.05);
+}
+
+.upload-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    color: var(--text-secondary);
+}
+
+.upload-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.upload-hint {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Image Preview Grid */
+.image-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.image-preview-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-light);
+}
+
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.remove-image-btn:hover {
+    background: var(--white);
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header {
+        padding: 12px 24px;
+    }
+
+    .footer-nav {
+        padding: 12px 24px;
+    }
+
+    .step-title {
+        font-size: 28px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .radio-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .checkbox-list {
+        grid-template-columns: 1fr;
+    }
+
+    .image-preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .header-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .step-title {
+        font-size: 24px;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+}
+
+/* ============================================
+   Address Autocomplete Styles
+   ============================================ */
+
+.address-autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.address-suggestions {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+}
+
+.address-suggestions.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s ease;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+    background: var(--primary-light);
+}
+
+.suggestion-item.exact-match {
+    border-left: 3px solid var(--primary-color);
+}
+
+.suggestion-item.exact-match .suggestion-main {
+    color: var(--primary-color);
+}
+
+.suggestion-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.suggestion-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.suggestion-main {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestion-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestion-loading,
+.suggestion-empty,
+.suggestion-error {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.suggestion-error {
+    color: var(--error-color);
+}
+
+.suggestion-empty {
+    color: var(--text-secondary);
+}
+
+/* Address input visual feedback */
+.address-selected {
+    animation: addressSelectedPulse 1s ease;
+}
+
+@keyframes addressSelectedPulse {
+    0%, 100% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: var(--primary-light);
+    }
+}
+
+/* Form help with icon */
+.form-help {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.form-help svg {
+    flex-shrink: 0;
+    color: var(--primary-color);
+}
+
+/* Scrollbar for suggestions */
+.address-suggestions::-webkit-scrollbar {
+    width: 8px;
+}
+
+.address-suggestions::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 4px;
+}
+
+.address-suggestions::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 4px;
+}
+
+.address-suggestions::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .address-suggestions {
+        max-height: 300px;
+    }
+    
+    .suggestion-item {
+        padding: 10px 14px;
+    }
+    
+    .suggestion-main {
+        font-size: 14px;
+    }
+    
+    .suggestion-sub {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .address-suggestions {
+        max-height: 250px;
+        margin-top: 6px;
+    }
+    
+    .suggestion-item {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+    
+    .suggestion-icon {
+        font-size: 18px;
+    }
+}
+
+/* ============================================
+   Radio Group & Radio Label Styles (Blue)
+   ============================================ */
+
+.radio-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.radio-label:hover {
+    background: var(--bg-light);
+}
+
+.radio-label input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--white);
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.radio-label input[type="radio"]:checked {
+    border-color: var(--primary-color);
+    background: var(--white);
+}
+
+.radio-label input[type="radio"]:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+.radio-label input[type="radio"]:hover {
+    border-color: var(--primary-color);
+}
+
+.radio-label input[type="radio"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 90, 255, 0.1);
+}
+
+.radio-label span {
+    user-select: none;
+}
+
+/* Modular/Container Permit Radio Buttons */
+.mc-permit-radio {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--white);
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.mc-permit-radio:checked {
+    border-color: var(--primary-color);
+    background: var(--white);
+}
+
+.mc-permit-radio:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+.mc-permit-radio:hover {
+    border-color: var(--primary-color);
+}
+
+.mc-permit-radio:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 90, 255, 0.1);
+}
+
+/* Manufactured Home Tie-down Radio Buttons */
+.mh-tiedown-radio,
+.mh-park-tiedown-radio,
+.mc-tiedown-radio,
+.mc-lease-radio,
+.mc-approval-radio {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--white);
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.mh-tiedown-radio:checked,
+.mh-park-tiedown-radio:checked,
+.mc-tiedown-radio:checked,
+.mc-lease-radio:checked,
+.mc-approval-radio:checked {
+    border-color: var(--primary-color);
+    background: var(--white);
+}
+
+.mh-tiedown-radio:checked::before,
+.mh-park-tiedown-radio:checked::before,
+.mc-tiedown-radio:checked::before,
+.mc-lease-radio:checked::before,
+.mc-approval-radio:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+.mh-tiedown-radio:hover,
+.mh-park-tiedown-radio:hover,
+.mc-tiedown-radio:hover,
+.mc-lease-radio:hover,
+.mc-approval-radio:hover {
+    border-color: var(--primary-color);
+}
+
+.mh-tiedown-radio:focus,
+.mh-park-tiedown-radio:focus,
+.mc-tiedown-radio:focus,
+.mc-lease-radio:focus,
+.mc-approval-radio:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 90, 255, 0.1);
+}
+
+/* ============================================
+   Detailed Item Forms (Attached/Unattached Goods)
+   ============================================ */
+
+.quick-add-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.quick-add-btn {
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #5f6368;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-add-btn:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+}
+
+.quick-add-btn.active {
+    background: #4285f4;
+    border-color: #4285f4;
+    color: #ffffff;
+}
+
+.quick-add-btn.active:hover {
+    background: #3367d6;
+    border-color: #3367d6;
+    color: #ffffff;
+}
+
+.item-form-card {
+    background: #fff;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+}
+
+.item-form-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(30, 90, 255, 0.1);
+}
+
+.energy-equipment-card {
+    background: #fff;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+}
+
+.energy-equipment-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(30, 90, 255, 0.1);
+}
+
+.item-form-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.btn-remove-item {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-remove-item:hover {
+    background: #fef2f2;
+}
+
+.schedule-preview {
+    word-break: break-word;
+}
+
+/* Responsive for item forms */
+@media (max-width: 768px) {
+    .item-form-card .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .quick-add-buttons {
+        gap: 6px;
+    }
+    
+    .quick-add-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
